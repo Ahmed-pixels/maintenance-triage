@@ -1,0 +1,30 @@
+# Render Blueprint: one free web service. The MySQL database is hosted on Aiven (free plan).
+services:
+  - type: web
+    name: maintenance-triage
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm run start:hosted
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: FORCE_HTTPS
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_SSL
+        value: "true"
+      - key: DB_NAME
+        value: maintenance_triage
+      # Filled in on Render from Aiven's "Connection information":
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
